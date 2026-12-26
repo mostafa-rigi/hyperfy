@@ -1,0 +1,16 @@
+# Free Render test deploy for Hyperfy (Walter city phone test).
+services:
+  - type: web
+    name: walter-city
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node start-render.mjs
+    healthCheckPath: /status
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_CODE
+        sync: false
